@@ -68,7 +68,7 @@ article{background:var(--card);border:1px solid var(--line);border-radius:16px;o
 @media print{.chips,.filters,.actions,.more,.sitefoot{display:none}body{background:#fff}.wrap{padding:0}}
 </style></head><body><div class="wrap">
 <h1>Belgrade flats — update</h1>
-<div class="meta"><b>6</b> квартир · <b>3</b> новых · <b>1</b> со снижением цены · отчёт от 2026-12-07 17:23 UTC</div>
+<div class="meta"><b>6</b> квартир · <b>3</b> новых · <b>1</b> со снижением цены · отчёт от 2026-12-07 17:32 UTC</div>
 <nav class="chips" id="chips">
   <button class="chip" data-chip="all" aria-pressed="true">Все</button>
   <button class="chip" data-chip="new" aria-pressed="false">Новые</button>
@@ -164,7 +164,7 @@ article{background:var(--card);border:1px solid var(--line);border-radius:16px;o
 </div></article>
 </main>
 <div class="empty zero" id="empty">Ничего не найдено</div>
-<div class="sitefoot">обновлено 2026-12-07 17:23 UTC · нажми ♥ чтобы сохранить квартиру</div>
+<div class="sitefoot">обновлено 2026-12-07 17:32 UTC · нажми ♥ чтобы сохранить квартиру</div>
 </div>
 <div class="lightbox" id="lightbox"><button id="lbc" aria-label="Закрыть">✕</button><img id="lbi" alt=""></div>
 <script>
@@ -257,8 +257,7 @@ document.getElementById('f-csv').addEventListener('click', () => {
     const d = byId.get(el.dataset.id);
     rows.push([d.id, d.municipality, d.settlement, d.price, d.ppm, d.area, d.rooms, d.floor, d.status, d.change, d.source]);
   }
-  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('
-');
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join(String.fromCharCode(10));
   const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}));
   const a = document.createElement('a'); a.href = url; a.download = 'flats.csv'; a.click(); URL.revokeObjectURL(url);
 });
